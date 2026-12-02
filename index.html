@@ -1,0 +1,321 @@
+  
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma surpresa para você ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="app">
+
+    <div class="topline">
+        <button class="back" id="backBtn" hidden>←</button>
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- PRIMEIRA TELA -->
+    <section class="screen active" data-screen="0">
+        <div class="eyebrow">♡ Uma cartinha especial ♡</div>
+
+        <div class="envelope">♥</div>
+
+        <h1>Oi amor, fiz isso pra você espero que goste!. ❤️</h1>
+
+        <p class="sub">
+            Preparei algumas surpresinhas com muito carinho.
+        </p>
+
+        <button class="primary next">➜</button>
+    </section>
+
+    <!-- SEGUNDA TELA -->
+    <section class="screen" data-screen="1">
+
+        <div class="eyebrow">Capítulo 01 · Nós dois</div>
+
+        <h1>Você ainda me ama???</h1>
+
+        <p class="sub">Escolha com carinho… 🥰</p>
+
+        <div class="choices">
+            <button class="choice answer-love">
+                Com toda certeza ;)
+            </button>
+
+            <button class="choice answer-love">
+                Não existe outra opção.
+            </button>
+
+            <button class="choice answer-love">
+                Clarinho que sim
+            </button>
+        </div>
+
+        <p class="feedback" id="loveAnswer"></p>
+
+        <button class="primary next">Continuar →</button>
+    </section>
+
+    <!-- TERCEIRA TELA -->
+    <section class="screen" data-screen="2">
+
+        <div class="eyebrow">Capítulo 02 · Nosso amor</div>
+
+        <h1>O quanto você ama?</h1>
+
+        <div class="site-fame">
+            <img id="snoopyImage" src="site.jpg" alt="Desenho fofo">
+        </div>
+
+        <div class="love-meter">
+
+            <span>💔</span>
+
+            <div class="meter-center">
+                <strong id="lovePercent">50%</strong>
+
+                <input
+                    type="range"
+                    id="loveRange"
+                    min="0"
+                    max="100"
+                    value="50">
+            </div>
+
+            <span>❤️</span>
+
+        </div>
+
+        <p class="feedback" id="meterMessage">
+            Arraste para escolher seu nível de amor.
+        </p>
+
+        <button class="primary next">
+            Esse é meu nível →
+        </button>
+    </section>
+
+    <!-- QUARTA TELA -->
+    <section class="screen" data-screen="3">
+
+        <div class="eyebrow">Capítulo 03 · Uma pista</div>
+
+        <div class="gift">🎁</div>
+
+        <h1>
+            Não queria dar spoiler do seu presente, mas…
+        </h1>
+
+        <p class="sub">
+            A curiosidade está liberada. 🤭
+        </p>
+
+        <button class="primary next">
+            Quero descobrir →
+        </button>
+    </section>
+
+    <!-- QUINTA TELA -->
+    <section class="screen" data-screen="4">
+
+        <div class="eyebrow">Capítulo 04 · Surpresa</div>
+
+        <h1>☝️ Raspe o quadrado para descobrir a imagem.</h1>
+
+        <p class="sub">
+            Use o dedo ou o mouse para revelar a surpresa.
+        </p>
+
+        <div class="scratch-wrap">
+
+            <div class="scratch-under">
+
+                <img id="WhatsApp Image 2026-12-02 at 16.34.44.jpeg"
+                     src="surpresa.svg"
+                     alt="Presente surpresa">
+
+                <span id="scratchCaption">
+                    Uma surpresa feita com amor ❤️
+                </span>
+
+            </div>
+
+            <canvas id="scratchCanvas"></canvas>
+
+        </div>
+
+        <p class="feedback" id="scratchMessage">
+            Raspe um pouquinho por toda a área!
+        </p>
+
+        <button class="secondary" id="resetScratch">
+            Recomeçar raspadinha
+        </button>
+
+        <button class="primary next">
+            Próxima surpresa →
+        </button>
+    </section>
+
+    <!-- SEXTA TELA -->
+    <section class="screen" data-screen="5">
+
+        <div class="eyebrow">Capítulo 05 · Desafio</div>
+
+        <h1>
+            Único lugar que eu me sinto seguro e confortável.
+        </h1>
+
+        <p class="sub">
+            Descubra a palavra que completa essa frase.
+        </p>
+
+        <div class="word-slots" id="wordSlots"></div>
+
+        <div class="letter-bank" id="letterBank"></div>
+
+        <p class="feedback" id="wordMessage">
+            Dica: são 3 letras. 💗
+        </p>
+
+        <button class="secondary" id="clearWord">
+            Apagar letras
+        </button>
+
+        <button class="primary next" id="wordContinue" disabled>
+            Continuar →
+        </button>
+    </section>
+
+    <!-- SÉTIMA TELA -->
+    <section class="screen" data-screen="6">
+
+        <div class="eyebrow">Capítulo 06 · Planos juntinhos</div>
+
+        <h1>O que vamos fazer quando nos vermos?</h1>
+
+        <div class="wheel-wrap">
+
+            <div class="wheel-pointer"></div>
+
+            <div class="wheel" id="wheel">
+
+                <div class="wheel-label l1">
+                    Nos abraçarmos muito
+                </div>
+
+                <div class="wheel-label l2">
+                    Tudo
+                </div>
+
+                <div class="wheel-label l3">
+                    Vários beijinhos
+                </div>
+
+                <div class="wheel-label l4">
+                    O que eu quiser
+                </div>
+
+                <div class="wheel-label l5">
+                    Ficar de grude
+                </div>
+
+            </div>
+        </div>
+
+        <button class="primary" id="spinBtn">
+            Girar
+        </button>
+
+        <p class="feedback" id="wheelResult">
+            Vamos descobrir! ✨
+        </p>
+
+        <button class="primary next">
+            Continuar →
+        </button>
+    </section>
+
+    <!-- OITAVA TELA -->
+    <section class="screen" data-screen="7">
+
+        <div class="eyebrow">Capítulo 07 · De coração aberto</div>
+
+        <div class="big-heart">❤️</div>
+
+        <h1>Gostou?? 🥺❤️</h1>
+
+        <p class="sub">
+            Tudo foi preparado pensando em você.
+        </p>
+
+        <div class="choices">
+
+            <button class="choice reconcile">
+                Sim :)
+            </button>
+
+            <button class="choice no-thanks">
+                Não :(
+            </button>
+
+            <button class="choice reconcile">
+                Óbvio que sim bebezuda auruda
+            </button>
+
+        </div>
+
+        <p class="feedback" id="reconcileMessage"></p>
+
+        <button class="primary next">
+            Ver declaração →
+        </button>
+
+    </section>
+
+    <!-- TELA FINAL -->
+    <section class="screen final-screen" data-screen="8">
+
+        <div class="eyebrow">♡ Para sempre no meu coração ♡</div>
+
+        <div class="big-heart pulse">❤️</div>
+
+        <h1>
+            Você é uma das partes mais bonitas da minha vida.
+        </h1>
+
+        <p class="letter">
+            Sou imensamente grata por ter você ao meu lado.
+            Que nunca nos faltem amor, carinho e motivos para
+            escolher um ao outro todos os dias.
+
+            Eu te amo!
+
+            Independentemente de qualquer coisa, quero que
+            você saiba que é muito especial para mim.
+
+            Não quero apenas momentos felizes, quero construir
+            uma história bonita ao seu lado. ❤️
+        </p>
+
+        <p class="signature">
+            Com todo meu amor. 💌
+        </p>
+
+        <button class="secondary" id="restartBtn">
+            Ver tudo novamente ↻
+        </button>
+
+    </section>
+
+</main>
+
+<div id="hearts"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
